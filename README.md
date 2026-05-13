@@ -1,6 +1,14 @@
-# File Compression System
+# 🏆 Hutter Prize - File Compression System
 
-A C++ file compression and decompression system with two executables: `comp.exe` for compression and `archive.exe` for decompression.
+**Goal:** Compress the enwik9 file to participate in the **Hutter Prize** for compression.
+
+A C++ file compression and decompression system with:
+- **comp9a.exe** - Compresses enwik9 to archive9.bhm
+- **decomp9.exe** - Decompresses archive9.bhm back to enwik9
+
+**Measurement:** S = length(comp9a.exe/zip) + 2×length(decomp9.exe/zip) + length(archive9.bhm)
+
+**Primary Goal:** Minimize S (total size)
 
 ## Project Structure
 
