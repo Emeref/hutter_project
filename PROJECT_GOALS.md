@@ -22,6 +22,21 @@ Goal: **MINIMIZE S** (total size)
 
 ## TECHNICAL CONSTRAINTS
 
+### File Locations (IMPORTANT)
+- **enwik9** is located in the **same directory** as comp9a.exe
+- **archive9.bhm** is created in the **same directory** as comp9a.exe
+- **data9** is created in the **same directory** as decomp9.exe
+- All programs use **working directory** (current folder) for file I/O
+
+**Example structure:**
+```
+build/
+├── comp9a.exe      ← Compressor
+├── decomp9.exe     ← Decompressor
+├── enwik9          ← Input file
+└── archive9.bhm    ← Output (auto-created)
+```
+
 ### Executables
 - **Windows or Linux** (x86 32-bit or 64-bit)
 - Must run **without any external input** (no files, network, dictionaries)

@@ -15,13 +15,13 @@ set(COMPRESSION_SOURCES
 # Add compression library
 add_library(compression STATIC ${COMPRESSION_SOURCES})
 
-# Compressor executable (comp.exe)
-add_executable(comp src/compressor.cpp)
-target_link_libraries(comp compression)
+# Compressor executable (comp9a.exe)
+add_executable(comp9a src/compressor.cpp)
+target_link_libraries(comp9a compression)
 
-# Decompressor executable (archive.exe)
-add_executable(archive src/decompressor.cpp)
-target_link_libraries(archive compression)
+# Decompressor executable (decomp9.exe)
+add_executable(decomp9 src/decompressor.cpp)
+target_link_libraries(decomp9 compression)
 
 # Installation
-install(TARGETS comp archive DESTINATION bin)
+install(TARGETS comp9a decomp9 DESTINATION bin)

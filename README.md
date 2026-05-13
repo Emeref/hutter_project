@@ -21,9 +21,13 @@ FileCompressionSystem/
 │   └── compression.h       # Compression library header
 ├── src/
 │   ├── compression.cpp     # Compression implementation
-│   ├── compressor.cpp      # comp.exe entry point
-│   └── decompressor.cpp    # archive.exe entry point
+│   ├── compressor.cpp      # comp9a.exe entry point
+│   └── decompressor.cpp    # decomp9.exe entry point
 └── build/                  # Build output directory (generated)
+    ├── comp9a.exe
+    ├── decomp9.exe
+    ├── enwik9              # Input file
+    └── archive9.bhm        # Output file (generated)
 ```
 
 ## Requirements
@@ -63,31 +67,52 @@ cmake --build .
 
 ## Usage
 
+### File Locations
+All files are located in the **same directory** where the executables run (typically `build/`):
+
+```
+build/
+├── comp9a.exe
+├── decomp9.exe
+├── enwik9           ← Input file
+└── archive9.bhm     ← Output/input for decompression
+```
+
 ### Compression
 
+From the `build/` directory:
+
 ```bash
-comp <input_file> <output_file>
+./comp9a
 ```
 
-**Example:**
+Or with custom file names:
 ```bash
-comp enwik9 archive.exe
+./comp9a input.txt output.bhm
 ```
 
-This will compress `enwik9` and save it as `archive.exe`.
+**Default behavior:**
+- Reads: `enwik9` from current directory
+- Writes: `archive9.bhm` to current directory
+- Output: Compression ratio and performance metrics
 
 ### Decompression
 
+From the `build/` directory:
+
 ```bash
-archive <input_file> <output_file>
+./decomp9
 ```
 
-**Example:**
+Or with custom file names:
 ```bash
-archive archive.exe enwik9
+./decomp9 input.bhm output.txt
 ```
 
-This will decompress `archive.exe` and restore the original `enwik9` file.
+**Default behavior:**
+- Reads: `archive9.bhm` from current directory
+- Writes: `data9` to current directory
+- Verifies: Original file is exactly reproduced
 
 ## Compression Algorithm
 
